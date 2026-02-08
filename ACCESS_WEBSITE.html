@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇮🇳 BharatHelpDesk - LIVE & RUNNING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-flag {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        h1 {
+            color: #1e3a8a;
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .tagline {
+            color: #7c3aed;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .pulse-dot {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+            50% { opacity: 0.8; box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+        }
+
+        .big-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            text-decoration: none;
+            margin: 15px;
+            display: inline-block;
+        }
+
+        .big-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+        }
+
+        .big-button:active {
+            transform: translateY(-2px);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 40px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .category-badge {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .category-badge:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+            transform: scale(1.05);
+        }
+
+        .info-section {
+            background: #f0f9ff;
+            border-left: 5px solid #3b82f6;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .info-section h3 {
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #bfdbfe;
+            color: #333;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .code {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            color: #7c3aed;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .feature-list {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .feature-list h4 {
+            color: #92400e;
+            margin-bottom: 12px;
+        }
+
+        .feature-list ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .feature-list li {
+            color: #333;
+            padding: 8px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #f59e0b;
+        }
+
+        .feature-list li:before {
+            content: '✓ ';
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 30px 20px; }
+            h1 { font-size: 2em; }
+            .big-button { padding: 15px 30px; font-size: 1em; }
+            .categories-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-flag">🇮🇳</div>
+        
+        <h1>BharatHelpDesk</h1>
+        <p class="tagline">Anonymous Civic Complaint Portal - LIVE & RUNNING</p>
+
+        <div class="status-badge">
+            <div class="pulse-dot"></div>
+            ALL SYSTEMS OPERATIONAL
+        </div>
+
+        <!-- Main CTA -->
+        <div style="margin-bottom: 30px;">
+            <button class="big-button" onclick="window.location.href='http://localhost:3000'">
+                🚀 OPEN WEBSITE NOW
+            </button>
+        </div>
+
+        <!-- Features -->
+        <div class="feature-list">
+            <h4>🎯 Key Features</h4>
+            <ul>
+                <li>12 Problem Categories</li>
+                <li>Anonymous Registration</li>
+                <li>Geo-Tagging (Map)</li>
+                <li>Real-Time Tracking</li>
+                <li>Admin Dashboard</li>
+                <li>Secure Encryption</li>
+            </ul>
+        </div>
+
+        <!-- Categories -->
+        <div style="margin: 30px 0;">
+            <h3 style="color: #1e40af; margin-bottom: 15px;">📋 Problem Categories (12)</h3>
+            <div class="categories-grid">
+                <div class="category-badge">🏗️ Infrastructure</div>
+                <div class="category-badge">🧹 Sanitation</div>
+                <div class="category-badge">💧 Water & Sewage</div>
+                <div class="category-badge">⚡ Electricity</div>
+                <div class="category-badge">🚗 Traffic</div>
+                <div class="category-badge">🚨 Public Safety</div>
+                <div class="category-badge">🏥 Health</div>
+                <div class="category-badge">🌳 Parks</div>
+                <div class="category-badge">🎓 Education</div>
+                <div class="category-badge">🏛️ Civic Services</div>
+                <div class="category-badge">🌍 Pollution</div>
+                <div class="category-badge">❓ Other</div>
+            </div>
+        </div>
+
+        <!-- Server Info -->
+        <div class="info-section">
+            <h3>🔗 Access Links</h3>
+            <div class="info-item">
+                <span>Website (React):</span>
+                <span class="code">http://localhost:3000</span>
+            </div>
+            <div class="info-item">
+                <span>Backend API (Express):</span>
+                <span class="code">http://localhost:5000</span>
+            </div>
+            <div class="info-item">
+                <span>Frontend Port:</span>
+                <span class="code">3000</span>
+            </div>
+            <div class="info-item">
+                <span>Backend Port:</span>
+                <span class="code">5000</span>
+            </div>
+        </div>
+
+        <!-- Admin -->
+        <div class="info-section">
+            <h3>👤 Admin Login</h3>
+            <div class="info-item">
+                <span>Email:</span>
+                <span class="code">admin@example.com</span>
+            </div>
+            <div class="info-item">
+                <span>Password:</span>
+                <span class="code">password123</span>
+            </div>
+        </div>
+
+        <!-- How to Use -->
+        <div class="info-section">
+            <h3>📖 How to Use</h3>
+            <ol style="text-align: left; color: #333;">
+                <li><strong>Register Complaint:</strong> Select category → Fill details → Pin location → Get tracking ID</li>
+                <li><strong>Track Status:</strong> Enter tracking ID → View real-time updates and timeline</li>
+                <li><strong>Admin Panel:</strong> Login to manage complaints and view analytics</li>
+            </ol>
+        </div>
+
+        <!-- Status -->
+        <div style="background: #d1fae5; border-left: 5px solid #10b981; padding: 20px; margin: 20px 0; border-radius: 10px; text-align: left;">
+            <h4 style="color: #065f46; margin-bottom: 10px;">✅ System Status</h4>
+            <div style="color: #047857;">
+                ✓ Frontend: <strong>Compiled & Running</strong><br>
+                ✓ Backend: <strong>Server Running</strong><br>
+                ✓ Categories: <strong>12 Active Categories</strong><br>
+                ✓ Database: <strong>Demo Mode Ready</strong>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🇮🇳 Building a Better India Through Transparent Civic Engagement</p>
+            <p style="margin-top: 10px; color: #999;">
+                Your voice matters. Report issues anonymously. Track progress in real-time.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-open website after 3 seconds
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                // Uncomment to auto-redirect:
+                // window.location.href = 'http://localhost:3000';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

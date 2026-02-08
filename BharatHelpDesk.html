@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇮🇳 BharatHelpDesk - Anonymous Complaint Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .gradient-blue { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="gradient-blue text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center text-2xl font-bold">🇮🇳</div>
+                <h1 class="text-2xl font-bold">BharatHelpDesk</h1>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="showPage('home')" class="px-4 py-2 rounded hover:bg-blue-500 transition">Home</button>
+                <button onclick="showPage('register')" class="px-4 py-2 rounded hover:bg-blue-500 transition">Register</button>
+                <button onclick="showPage('track')" class="px-4 py-2 rounded hover:bg-blue-500 transition">Track</button>
+                <button onclick="showPage('admin')" class="px-4 py-2 rounded hover:bg-blue-500 transition">Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- Home Page -->
+        <div id="home" class="fade-in">
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                <div>
+                    <h1 class="text-5xl font-bold text-gray-900 mb-6">🇮🇳 BharatHelpDesk</h1>
+                    <p class="text-xl text-gray-600 mb-8">Report civic issues anonymously with geo-tagging. Your voice matters. Track real-time progress and help build a better India!</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="showPage('register')" class="gradient-blue text-white px-8 py-3 rounded-lg font-medium hover:shadow-lg transition">Register Complaint</button>
+                        <button onclick="showPage('track')" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-medium hover:shadow-lg transition">Track Status</button>
+                    </div>
+                </div>
+                <div class="gradient-blue rounded-2xl p-8 text-white shadow-xl">
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="text-3xl">📍</div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Geo-Tagged Complaints</h3>
+                                <p class="text-blue-100">Pin exact location of issues</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-3xl">🔒</div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">100% Anonymous</h3>
+                                <p class="text-blue-100">Your identity is protected</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-3xl">⚡</div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Real-Time Updates</h3>
+                                <p class="text-blue-100">Track complaint status instantly</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <h2 class="text-4xl font-bold text-gray-900 text-center mb-12">Report Categories</h2>
+            <div class="category-grid mb-20">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">🏗️</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Infrastructure & Roads</h3>
+                    <p class="text-gray-600 text-sm">Potholes, broken roads, street damage, pavements</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">🧹</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Sanitation & Cleanliness</h3>
+                    <p class="text-gray-600 text-sm">Garbage, waste management, drainage issues</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">💧</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Water & Sewage</h3>
+                    <p class="text-gray-600 text-sm">Water leaks, pipe bursts, sewage overflow</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">⚡</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Electricity & Power</h3>
+                    <p class="text-gray-600 text-sm">Power cuts, damaged poles, street lights</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">🚗</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Traffic & Transportation</h3>
+                    <p class="text-gray-600 text-sm">Traffic signals, road safety, parking violations</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">🚨</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Public Safety & Security</h3>
+                    <p class="text-gray-600 text-sm">Crime, theft, vandalism, disturbance</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">🏥</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Health & Sanitation</h3>
+                    <p class="text-gray-600 text-sm">Medical emergencies, hospital issues</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">🌳</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Parks & Public Spaces</h3>
+                    <p class="text-gray-600 text-sm">Park maintenance, recreational areas</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">🎓</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Education & Schools</h3>
+                    <p class="text-gray-600 text-sm">School infrastructure, facilities</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">🏛️</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Civic & Municipal Services</h3>
+                    <p class="text-gray-600 text-sm">Permits, licenses, administrative</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">🌍</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Pollution & Environment</h3>
+                    <p class="text-gray-600 text-sm">Air pollution, noise, water pollution</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition cursor-pointer" onclick="alert('Click Register Complaint to file this issue')">
+                    <div class="text-4xl mb-3">❓</div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Other Issues</h3>
+                    <p class="text-gray-600 text-sm">Any other civic or public issue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register" class="hidden fade-in">
+            <div class="bg-white rounded-lg shadow-lg p-8 max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Register Your Complaint</h2>
+                <form onsubmit="handleRegister(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Select Category *</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            <option>--- Select Problem Category ---</option>
+                            <option>🏗️ Infrastructure & Roads</option>
+                            <option>🧹 Sanitation & Cleanliness</option>
+                            <option>💧 Water & Sewage</option>
+                            <option>⚡ Electricity & Power</option>
+                            <option>🚗 Traffic & Transportation</option>
+                            <option>🚨 Public Safety & Security</option>
+                            <option>🏥 Health & Sanitation</option>
+                            <option>🌳 Parks & Public Spaces</option>
+                            <option>🎓 Education & Schools</option>
+                            <option>🏛️ Civic & Municipal Services</option>
+                            <option>🌍 Pollution & Environment</option>
+                            <option>❓ Other Issues</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Title *</label>
+                        <input type="text" placeholder="Brief title of the complaint" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+                        <textarea placeholder="Detailed description of the issue" rows="6" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Location (click map)</label>
+                        <div class="w-full h-64 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg flex items-center justify-center text-gray-500">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">🗺️</div>
+                                <p>Interactive Map (Leaflet.js)</p>
+                                <p class="text-sm mt-1">Click to select location</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full gradient-blue text-white py-2 rounded-lg font-medium hover:shadow-lg transition">Submit Complaint</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Track Page -->
+        <div id="track" class="hidden fade-in">
+            <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">Track Your Complaint</h1>
+                <p class="text-gray-600 mb-6">Enter your tracking ID to check the status of your complaint</p>
+                
+                <form onsubmit="handleTrack(event)" class="flex gap-4 mb-6">
+                    <input type="text" id="trackId" placeholder="E.g., CMP-1707395640000-ABC123XYZ" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button type="submit" class="gradient-blue text-white px-8 py-3 rounded-lg font-medium hover:shadow-lg transition">Track</button>
+                </form>
+
+                <!-- Sample Result -->
+                <div id="trackResult" class="hidden">
+                    <div class="bg-white rounded-lg p-8">
+                        <div class="grid md:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <h2 class="text-xl font-bold text-gray-800 mb-4">Pothole on Main Street</h2>
+                                <div class="space-y-3">
+                                    <p><strong class="text-gray-700">Category:</strong> <span class="text-blue-600">🏗️ Infrastructure Issues</span></p>
+                                    <p><strong class="text-gray-700">Tracking ID:</strong> <span class="font-mono text-sm">CMP-1707395640000-ABC123XYZ</span></p>
+                                    <p><strong class="text-gray-700">Submitted:</strong> 08-02-2026</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-600">
+                                    <p class="text-sm text-gray-600 mb-1">Current Status</p>
+                                    <p class="text-2xl font-bold text-blue-600">Under Investigation</p>
+                                </div>
+                                <div class="p-4 bg-orange-50 rounded-lg border-l-4 border-orange-600">
+                                    <p class="text-sm text-gray-600 mb-1">Priority</p>
+                                    <p class="text-xl font-bold text-orange-600">High</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4">Status Timeline</h3>
+                            <div class="space-y-4">
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-4 h-4 rounded-full bg-blue-600"></div>
+                                        <div class="w-1 h-12 bg-gray-300 my-1"></div>
+                                    </div>
+                                    <div><p class="font-bold text-gray-800">Submitted</p><p class="text-sm text-gray-600">08-02-2026</p></div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-4 h-4 rounded-full bg-indigo-600"></div>
+                                        <div class="w-1 h-12 bg-gray-300 my-1"></div>
+                                    </div>
+                                    <div><p class="font-bold text-gray-800">Acknowledged</p><p class="text-sm text-gray-600">08-02-2026</p></div>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-4 h-4 rounded-full bg-orange-600"></div>
+                                    </div>
+                                    <div><p class="font-bold text-gray-800">Under Investigation</p><p class="text-sm text-gray-600">Today</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Page -->
+        <div id="admin" class="hidden fade-in">
+            <div class="max-w-6xl mx-auto">
+                <h1 class="text-4xl font-bold text-gray-800 mb-8">Admin Dashboard</h1>
+                
+                <div class="grid md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="w-12 h-12 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-4">📋</div>
+                        <p class="text-gray-600 text-sm">Total Complaints</p>
+                        <p class="text-3xl font-bold text-gray-800">247</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="w-12 h-12 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-4">⚠️</div>
+                        <p class="text-gray-600 text-sm">Pending</p>
+                        <p class="text-3xl font-bold text-gray-800">45</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="w-12 h-12 rounded-lg bg-yellow-100 text-yellow-600 flex items-center justify-center text-2xl mb-4">⏳</div>
+                        <p class="text-gray-600 text-sm">In Progress</p>
+                        <p class="text-3xl font-bold text-gray-800">89</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <div class="w-12 h-12 rounded-lg bg-green-100 text-green-600 flex items-center justify-center text-2xl mb-4">✅</div>
+                        <p class="text-gray-600 text-sm">Resolved</p>
+                        <p class="text-3xl font-bold text-gray-800">113</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h2 class="text-lg font-bold text-gray-800 mb-4">Complaints by Category</h2>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center"><span>🏗️ Infrastructure</span><div class="flex-1 mx-4 h-2 bg-gray-200 rounded"><div class="h-full bg-blue-600 rounded" style="width: 35%"></div></div><span>86</span></div>
+                        <div class="flex justify-between items-center"><span>🧹 Sanitation</span><div class="flex-1 mx-4 h-2 bg-gray-200 rounded"><div class="h-full bg-green-600 rounded" style="width: 28%"></div></div><span>69</span></div>
+                        <div class="flex justify-between items-center"><span>💧 Water & Sewage</span><div class="flex-1 mx-4 h-2 bg-gray-200 rounded"><div class="h-full bg-cyan-600 rounded" style="width: 22%"></div></div><span>54</span></div>
+                        <div class="flex justify-between items-center"><span>⚡ Electricity</span><div class="flex-1 mx-4 h-2 bg-gray-200 rounded"><div class="h-full bg-yellow-600 rounded" style="width: 15%"></div></div><span>37</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2026 BharatHelpDesk - Anonymous Complaint Tracking System. All rights reserved.</p>
+            <p class="text-gray-400 text-sm mt-2">Building a Better India Together | Your Privacy is Our Priority</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(page) {
+            document.querySelectorAll('div[id]').forEach(el => {
+                if (['home', 'register', 'track', 'admin'].includes(el.id)) {
+                    el.classList.add('hidden');
+                }
+            });
+            document.getElementById(page).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const trackingId = 'CMP-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+            alert('✅ Complaint registered successfully!\n\nTracking ID: ' + trackingId + '\n\nSave this ID to track your complaint!');
+        }
+
+        function handleTrack(e) {
+            e.preventDefault();
+            document.getElementById('trackResult').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

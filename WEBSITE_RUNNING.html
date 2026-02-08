@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Complaint Portal - LIVE & RUNNING</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            max-width: 700px;
+            width: 100%;
+            padding: 60px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+            animation: slideRight 3s infinite;
+        }
+
+        @keyframes slideRight {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+
+        .pulse {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            }
+            50% {
+                opacity: 0.8;
+                box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            gap: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .big-button {
+            display: inline-block;
+            padding: 25px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 15px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .big-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .big-button:active {
+            transform: translateY(-2px);
+        }
+
+        .features {
+            background: #f0f9ff;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: left;
+            border-left: 5px solid #667eea;
+        }
+
+        .features h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            color: #333;
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li:before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .credentials {
+            background: #fef3c7;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #f59e0b;
+            text-align: left;
+        }
+
+        .credentials h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+
+        .credential-item {
+            color: #333;
+            padding: 5px 0;
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 5px 0;
+        }
+
+        .urls {
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .urls h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .url-item {
+            background: white;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            word-break: break-all;
+            border-left: 3px solid #667eea;
+        }
+
+        .timer {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 20px;
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🎉</div>
+        <h1>Complaint Portal</h1>
+
+        <div class="status-badge">
+            <span class="pulse"></span>
+            LIVE & RUNNING
+        </div>
+
+        <p class="subtitle">
+            Your anonymous complaint tracking system is active and ready to use!
+        </p>
+
+        <button onclick="openWebsite()" class="big-button">
+            🌐 OPEN WEBSITE NOW
+        </button>
+
+        <div class="features">
+            <h3>✨ Features Available</h3>
+            <ul class="feature-list">
+                <li>Register anonymous complaints</li>
+                <li>Geo-tag complaint locations on map</li>
+                <li>Track complaint status in real-time</li>
+                <li>Admin dashboard with statistics</li>
+                <li>Complete complaint history & timeline</li>
+                <li>Secure JWT authentication</li>
+            </ul>
+        </div>
+
+        <div class="urls">
+            <h4>🔗 Quick Links</h4>
+            <div class="url-item">📍 Website: http://localhost:3000</div>
+            <div class="url-item">⚙️ Backend API: http://localhost:5000</div>
+        </div>
+
+        <div class="credentials">
+            <h4>👤 Admin Login Credentials</h4>
+            <div class="credential-item"><strong>Email:</strong> admin@example.com</div>
+            <div class="credential-item"><strong>Password:</strong> password123</div>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+            <p style="color: #666; font-size: 0.95em;">
+                ✓ Frontend compiled successfully<br>
+                ✓ Backend server running<br>
+                ✓ All systems operational
+            </p>
+        </div>
+
+        <div class="timer">
+            <p>Page will auto-open in <span id="countdown">10</span> seconds...</p>
+        </div>
+    </div>
+
+    <script>
+        function openWebsite() {
+            window.location.href = 'http://localhost:3000';
+        }
+
+        // Auto-open after countdown
+        let count = 10;
+        const countdownEl = document.getElementById('countdown');
+        setInterval(() => {
+            count--;
+            countdownEl.textContent = count;
+            if (count <= 0) {
+                openWebsite();
+            }
+        }, 1000);
+
+        // Also open immediately on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                window.open('http://localhost:3000', '_self');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

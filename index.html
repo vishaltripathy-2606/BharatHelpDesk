@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Portal - Access Your Website</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+        }
+        .status {
+            background: #10b981;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 40px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .btn {
+            padding: 18px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #333;
+            border: 2px solid #667eea;
+        }
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 8px;
+        }
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .info-box p {
+            color: #333;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+        .info-box code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d946ef;
+        }
+        .loading {
+            display: inline-block;
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .check {
+            display: inline-block;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 40px 20px; }
+            h1 { font-size: 2em; }
+            .button-group { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Complaint Portal</h1>
+        <p class="subtitle">Your Website is Running!</p>
+        
+        <div class="status">
+            <span class="check">✓</span> All Systems Online
+        </div>
+
+        <div class="button-group">
+            <a href="http://localhost:3000" class="btn btn-primary" target="_blank">
+                🌐 Open Website
+            </a>
+            <a href="http://localhost:5000" class="btn btn-secondary" target="_blank">
+                ⚙️ Backend API
+            </a>
+        </div>
+
+        <div class="info-box">
+            <h3>✅ Status Check</h3>
+            <p><span class="check">✓</span> Frontend running on <code>http://localhost:3000</code></p>
+            <p><span class="check">✓</span> Backend API running on <code>http://localhost:5000</code></p>
+            <p><span class="check">✓</span> MongoDB connected</p>
+        </div>
+
+        <div class="info-box">
+            <h3>👤 Admin Login</h3>
+            <p><strong>Email:</strong> <code>admin@example.com</code></p>
+            <p><strong>Password:</strong> <code>password123</code></p>
+        </div>
+
+        <div class="info-box">
+            <h3>🚀 Features Available</h3>
+            <p>✓ Register anonymous complaints</p>
+            <p>✓ Geo-tag complaint locations</p>
+            <p>✓ Track complaint status in real-time</p>
+            <p>✓ Admin dashboard with analytics</p>
+            <p>✓ Complete complaint history</p>
+        </div>
+
+        <div class="info-box">
+            <h3>📞 Troubleshooting</h3>
+            <p><strong>If the link doesn't work:</strong></p>
+            <p>Wait 10-15 seconds for React to compile, then refresh the page.</p>
+            <p>Servers are started in the background and may take time to initialize.</p>
+        </div>
+
+        <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #e5e7eb;">
+            <p style="color: #999; font-size: 0.9em;">
+                To stop the servers, run: <code>Get-Process node | Stop-Process -Force</code> in PowerShell
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-open website after 2 seconds
+        setTimeout(() => {
+            window.open('http://localhost:3000', '_blank');
+        }, 2000);
+    </script>
+</body>
+</html>

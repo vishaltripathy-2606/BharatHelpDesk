@@ -1,0 +1,32 @@
+{
+  "name": "complaint-portal",
+  "version": "1.0.0",
+  "description": "Anonymous Complaint Tracking System with Geo-tagging",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm start",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "lint": "cd backend && npm run lint",
+    "test": "cd backend && npm test"
+  },
+  "keywords": [
+    "complaint",
+    "tracking",
+    "citizen",
+    "portal",
+    "anonymous",
+    "geo-tagging"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
